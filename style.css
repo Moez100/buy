@@ -1,0 +1,449 @@
+:root {
+    --primary-color: #000000;
+    --accent-color: #f7a800;
+    /* Gold */
+    --gold-gradient: linear-gradient(135deg, #f7a800 0%, #db9600 100%);
+    --bg-dark: #050505;
+    --bg-card: #0c0c0c;
+    --text-main: #ffffff;
+    --text-accent: #f7a800;
+    --text-muted: #555555;
+    --border-color: #111111;
+    --shadow-float: 0 30px 60px rgba(0, 0, 0, 0.8);
+    --sidebar-width: 80px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.4;
+    overflow-x: hidden;
+}
+
+/* Custom Cursor */
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--text-accent);
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+}
+
+.cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 2px solid rgba(247, 168, 0, 0.3);
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease-out;
+}
+
+/* Custom Cursor Placeholder - User might like this subtle touch */
+
+
+/* Floating Command Center */
+.command-center {
+    width: var(--sidebar-width);
+    height: 90vh;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(20px);
+    position: fixed;
+    right: 20px;
+    /* Moved to right */
+    top: 5vh;
+    border-radius: 100px;
+    border: 1px solid var(--border-color);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 0;
+    box-shadow: var(--shadow-float);
+}
+
+.brand-vrt {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--text-accent);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+}
+
+.vrt-nav {
+    flex-grow: 1;
+    width: 100%;
+}
+
+.vrt-nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-item-vrt {
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0.4;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.nav-item-vrt:hover,
+.nav-item-vrt.active {
+    opacity: 1;
+    transform: scale(1.3);
+    color: var(--text-accent);
+    filter: drop-shadow(0 0 10px var(--text-accent));
+}
+
+.sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-icon-gold {
+    width: 50px;
+    height: 50px;
+    background: var(--gold-gradient);
+    border: none;
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 300;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(247, 168, 0, 0.3);
+    transition: transform 0.3s;
+}
+
+.btn-icon-gold:hover {
+    transform: rotate(90deg) scale(1.1);
+}
+
+/* Immersive Layout */
+.immersive-layout {
+    margin-right: calc(var(--sidebar-width) + 60px);
+    /* Adjust margin to right */
+    margin-left: 0;
+    padding: 0 40px;
+}
+
+/* Top Bar */
+.top-bar {
+    padding: 30px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.search-wrap {
+    width: 60%;
+    position: relative;
+    max-width: 600px;
+}
+
+.search-wrap input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 0;
+    font-size: 24px;
+    color: white;
+    outline: none;
+    transition: border-color 0.4s;
+}
+
+.search-wrap input:focus {
+    border-color: var(--text-accent);
+}
+
+/* Gallery Hero */
+.gallery-hero {
+    height: 70vh;
+    border-radius: 40px;
+    background: url('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&q=80&w=2000') center/cover;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 80px;
+    margin-bottom: 80px;
+    box-shadow: var(--shadow-float);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 100%);
+}
+
+.hero-text {
+    position: relative;
+    z-index: 10;
+}
+
+.hero-text h1 {
+    font-size: 100px;
+    line-height: 0.9;
+    font-weight: 900;
+    letter-spacing: -5px;
+}
+
+.hero-text .accent {
+    color: var(--text-accent);
+    font-style: italic;
+}
+
+/* Editorial Grid */
+.editorial-discovery {
+    padding-bottom: 100px;
+}
+
+.gallery-header {
+    margin-bottom: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.editorial-title {
+    font-size: 48px;
+    font-weight: 200;
+}
+
+.gold-text {
+    font-weight: 900;
+    color: var(--text-accent);
+}
+
+.editorial-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-gap: 40px;
+}
+
+.ad-card {
+    grid-column: span 4;
+    background: var(--bg-card);
+    border-radius: 0;
+    /* Boxy editorial look */
+    overflow: hidden;
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Make every 3rd card larger */
+.ad-card:nth-child(3n) {
+    grid-column: span 8;
+    height: 500px;
+}
+
+.ad-card:hover {
+    transform: translateY(-20px);
+}
+
+.ad-image {
+    width: 100%;
+    height: 300px;
+    background: #111;
+    overflow: hidden;
+}
+
+.ad-card:nth-child(3n) .ad-image {
+    height: 400px;
+}
+
+.ad-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ad-card:hover .ad-image img {
+    transform: scale(1.1);
+}
+
+.ad-info {
+    padding: 30px;
+}
+
+.ad-price {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--text-accent);
+}
+
+/* Modals Modernized - Full Screen */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.6s ease, backdrop-filter 0.6s ease;
+}
+
+.modal.active {
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(30px);
+}
+
+.modal-content {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    padding: 100px 5%;
+    position: relative;
+    overflow-y: auto;
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.6s ease;
+}
+
+.modal.active .modal-content {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.close-modal {
+    position: fixed;
+    top: 40px;
+    right: 40px;
+    font-size: 50px;
+    color: var(--text-accent);
+    cursor: pointer;
+    z-index: 2100;
+    transition: transform 0.3s;
+}
+
+.close-modal:hover {
+    transform: rotate(90deg) scale(1.2);
+}
+
+/* Detail Modal Specifics */
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.detail-image {
+    width: 100%;
+    height: 70vh;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: var(--shadow-float);
+}
+
+.detail-info {
+    padding-right: 40px;
+}
+
+.detail-price {
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--text-accent);
+    margin-bottom: 10px;
+}
+
+.detail-title {
+    font-size: 32px;
+    font-weight: 200;
+    line-height: 1.2;
+    margin-bottom: 30px;
+}
+
+.seller-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    padding: 40px;
+    border-radius: 20px;
+    margin-top: 40px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    color: white;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+@media (max-width: 1200px) {
+    .editorial-grid .ad-card {
+        grid-column: span 6;
+    }
+
+    .ad-card:nth-child(3n) {
+        grid-column: span 6;
+        height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .command-center {
+        width: 100%;
+        height: 60px;
+        flex-direction: row;
+        bottom: 0;
+        top: auto;
+        left: 0;
+        border-radius: 0;
+        padding: 0 20px;
+    }
+
+    .brand-vrt {
+        writing-mode: horizontal-tb;
+        margin-bottom: 0;
+    }
+
+    .vrt-nav ul {
+        flex-direction: row;
+        gap: 20px;
+    }
+
+    .immersive-layout {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .hero-text h1 {
+        font-size: 50px;
+    }
+}
